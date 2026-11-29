@@ -1,0 +1,1065 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #253858;
+    --navy-light: #3d5578;
+    --blue: #dceafb;
+    --blue-soft: #f2f7fd;
+    --pink: #f7dce8;
+    --pink-dark: #d7a1bb;
+    --white: #ffffff;
+    --text: #354761;
+    --muted: #8290a5;
+    --border: #e5eaf2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #f4f7fc;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: var(--navy);
+    padding: 24px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+}
+
+header p {
+    font-size: 13px;
+    color: #dceafb;
+}
+
+/* Main layout */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(37, 56, 88, 0.05);
+}
+
+/* Heading */
+.container h2 {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.container > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Settings */
+.input-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    padding: 22px;
+    background: var(--blue-soft);
+    border-radius: 15px;
+    border: 1px solid #e5eef9;
+    margin-bottom: 28px;
+}
+
+.input-section label {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.input-section select {
+    width: 100%;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-section select:focus {
+    border-color: var(--pink-dark);
+    box-shadow: 0 0 0 3px rgba(215, 161, 187, 0.15);
+}
+
+/* Equation input */
+#equation-input {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#equation-input > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#equation-input input {
+    flex: 1;
+    min-width: 55px;
+    width: 100%;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: center;
+    color: var(--navy);
+    outline: none;
+    transition: 0.2s;
+}
+
+#equation-input input:focus {
+    border-color: var(--pink-dark);
+    box-shadow: 0 0 0 3px rgba(215, 161, 187, 0.12);
+}
+
+#equation-input input::placeholder {
+    color: #aab5c4;
+}
+
+/* Solve button */
+#solve-button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--navy);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#solve-button:hover {
+    background: var(--navy-light);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(37, 56, 88, 0.15);
+}
+
+/* Result section */
+#result {
+    margin-top: 35px;
+}
+
+#result:empty {
+    display: none;
+}
+
+#result h3 {
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+/* Steps timeline */
+.steps {
+    margin-top: 25px;
+}
+
+.step {
+    display: flex;
+    gap: 18px;
+    position: relative;
+    padding-bottom: 32px;
+}
+
+.step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 38px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #c5d8f2, #f2d8e5);
+}
+
+/* Number */
+.step-number {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.step:nth-child(even) .step-number {
+    background: var(--pink);
+}
+
+/* Step body */
+.step-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 4px;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.step-content p {
+    margin-bottom: 12px;
+}
+
+/* Matrix */
+.matrix {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 10px 0;
+    padding: 15px 18px;
+    background: var(--blue-soft);
+    border-left: 3px solid #b5cde9;
+    border-right: 3px solid #b5cde9;
+    border-radius: 8px;
+}
+
+.matrix table {
+    border-collapse: collapse;
+}
+
+.matrix td {
+    padding: 8px 14px;
+    text-align: center;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+/* Result text and answer */
+#result .answer {
+    background: var(--pink);
+    padding: 20px;
+    border-radius: 14px;
+    margin: 20px 0;
+    color: var(--navy);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    main {
+        margin: 22px auto;
+        padding: 0 14px;
+    }
+
+    .container {
+        padding: 22px 17px;
+    }
+
+    .container h2 {
+        font-size: 21px;
+    }
+
+    .input-section {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 9px;
+    }
+
+    .input-section label:not(:first-child) {
+        margin-top: 12px;
+    }
+
+    #equation-input > div {
+        gap: 8px;
+    }
+
+    #equation-input input {
+        padding: 10px 6px;
+    }
+
+    .step {
+        gap: 12px;
+    }
+
+    .step-number {
+        width: 32px;
+        height: 32px;
+    }
+
+    .step:not(:last-child)::before {
+        left: 15px;
+    }
+
+    .step-content {
+        font-size: 13px;
+    }
+
+    .matrix {
+        padding: 10px;
+        max-width: 100%;
+    }
+
+    .matrix td {
+        padding: 6px;
+    }
+}
+
+/* ===== NEW APP LAYOUT ===== */
+
+body {
+    background: #f6f7fb;
+}
+
+/* Compact navbar */
+header {
+    flex-direction: row;
+    padding: 22px 8%;
+    align-items: center;
+    border-bottom: 3px solid #f7dce8;
+}
+
+header h1 {
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* Wider workspace */
+main {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 35px;
+}
+
+.container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+/* Page title */
+.container h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    border: none;
+    padding: 0;
+}
+
+.container > p {
+    margin-bottom: 30px;
+}
+
+/* Settings panel */
+.input-section {
+    background: white;
+    border: 1px solid #e8eaf2;
+    border-left: 5px solid #e9bfd3;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(37, 56, 88, 0.03);
+}
+
+/* Equation workspace */
+#equation-input {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e8eaf2;
+    border-radius: 16px;
+    gap: 18px;
+}
+
+/* Equation rows */
+#equation-input > div {
+    background: #f8faff;
+    padding: 14px;
+    border: 1px solid #e7edf6;
+    border-radius: 12px;
+}
+
+/* Input accent */
+#equation-input input {
+    background: white;
+    border-color: #dce5f0;
+}
+
+#equation-input input:focus {
+    border-color: #d7a1bb;
+    background: #fffafd;
+}
+
+/* Equation symbols */
+#equation-input span {
+    color: #253858;
+    font-weight: 700;
+}
+
+/* Button */
+#solve-button {
+    background: #d7a1bb;
+    color: #253858;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(215, 161, 187, 0.18);
+}
+
+#solve-button:hover {
+    background: #c98eae;
+}
+
+/* Results */
+#result {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid #e5eaf2;
+}
+
+/* Steps */
+.steps {
+    padding-top: 10px;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #e5eaf2;
+    background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 20px;
+    }
+
+    main {
+        padding: 0 16px;
+        margin: 25px auto;
+    }
+
+    .input-section,
+    #equation-input {
+        padding: 16px;
+    }
+
+    #equation-input > div {
+        padding: 10px;
+    }
+}
+
+
+/* ===== APP INTERFACE ===== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #253858;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 16px 6%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f7dce8;
+    color: #253858;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.brand h1 {
+    font-size: 19px;
+    color: white;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #c9d8ec;
+}
+
+.navbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #dceafb;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.nav-button.active {
+    background: #f7dce8;
+    color: #253858;
+}
+
+/* Pages */
+.page {
+    display: none;
+    animation: pageFade 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Welcome */
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.eyebrow,
+.section-label {
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    color: #b17d98;
+    font-weight: 800;
+}
+
+.welcome h2 {
+    margin-top: 10px;
+    font-size: clamp(25px, 4vw, 36px);
+    color: #253858;
+}
+
+.welcome p {
+    color: #8290a5;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.welcome-symbol {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7dce8;
+    border-radius: 28px;
+    color: #253858;
+    font-size: 40px;
+    transform: rotate(5deg);
+}
+
+/* Dashboard */
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 25px;
+    align-items: start;
+}
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.panel,
+.side-card {
+    background: white;
+    border: 1px solid #e6eaf2;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 20px;
+    color: #253858;
+    margin-top: 5px;
+}
+
+.heading-icon {
+    background: #dceafb;
+    border-radius: 12px;
+    padding: 10px;
+    color: #253858;
+}
+
+.settings-panel {
+    border-top: 4px solid #dceafb;
+}
+
+.equation-panel {
+    border-top: 4px solid #f7dce8;
+}
+
+.settings-panel .input-section {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+.settings-panel .input-section select {
+    background: #f8faff;
+}
+
+.equation-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 700;
+    color: #526582;
+    margin-bottom: 18px;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.small-button {
+    padding: 9px 12px;
+    background: #dceafb;
+    color: #253858;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.small-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.97);
+}
+
+.reset-button {
+    background: #f7dce8;
+}
+
+/* Input rows */
+.equation-panel #equation-input {
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.equation-panel #equation-input > div {
+    padding: 13px;
+    background: #f8faff;
+    border: 1px solid #e6eaf2;
+    border-radius: 12px;
+}
+
+/* Button */
+#solve-button {
+    background: #253858;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+#solve-button:hover {
+    background: #3d5578;
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.method-card {
+    background: #f7dce8;
+    border-color: #f0d2e0;
+}
+
+.method-symbol {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    color: #253858;
+    margin: 20px 0 15px;
+}
+
+.side-card h3 {
+    color: #253858;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.side-card p {
+    color: #64758c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.text-button {
+    margin-top: 15px;
+    border: none;
+    background: transparent;
+    color: #253858;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.guide-card {
+    background: white;
+}
+
+.guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.guide-number {
+    flex-shrink: 0;
+    background: #dceafb;
+    color: #253858;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.guide-item p {
+    padding-top: 3px;
+}
+
+.tip-card {
+    background: #253858;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.tip-card p {
+    color: #dceafb;
+}
+
+.tip-icon {
+    color: #f7dce8;
+    font-size: 20px;
+}
+
+/* Methods page */
+.methods-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.method-item {
+    background: white;
+    border: 1px solid #e6eaf2;
+    border-radius: 18px;
+    padding: 27px;
+    transition: 0.2s;
+}
+
+.method-item:hover {
+    transform: translateY(-3px);
+    border-color: #d7a1bb;
+    box-shadow: 0 8px 25px rgba(37, 56, 88, 0.05);
+}
+
+.method-item:nth-child(2),
+.method-item:nth-child(4),
+.method-item:nth-child(6) {
+    background: #fff8fc;
+}
+
+.method-index {
+    display: inline-block;
+    background: #dceafb;
+    color: #253858;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.method-item h3 {
+    color: #253858;
+    margin: 20px 0 10px;
+    font-size: 21px;
+}
+
+.method-item p {
+    color: #718198;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.method-tag {
+    display: inline-block;
+    background: #f7dce8;
+    color: #82566e;
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 18px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* About page */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-panel h3 {
+    color: #253858;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.about-panel p {
+    color: #718198;
+    line-height: 1.9;
+}
+
+.about-equation {
+    margin-top: 20px;
+    padding: 22px;
+    background: #dceafb;
+    border-radius: 14px;
+    text-align: center;
+    color: #253858;
+    font-weight: 700;
+    line-height: 2.5;
+}
+
+.back-calculator {
+    padding: 12px 18px;
+    background: #f7dce8;
+    border: none;
+    border-radius: 10px;
+    color: #253858;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+/* Result on new layout */
+#result {
+    margin-top: 35px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 25px;
+    background: white;
+    color: #8290a5;
+    border-top: 1px solid #e5eaf2;
+}
+
+footer span {
+    color: #d7a1bb;
+    padding: 0 5px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tip-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .navbar {
+        width: 100%;
+    }
+
+    .nav-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .welcome-symbol {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        font-size: 27px;
+    }
+
+    .welcome h2 {
+        font-size: 25px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+    }
+
+    .panel,
+    .side-card {
+        padding: 18px;
+    }
+
+    .settings-panel .input-section {
+        grid-template-columns: 1fr;
+    }
+
+    .methods-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .tip-card {
+        grid-column: auto;
+    }
+
+    .equation-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

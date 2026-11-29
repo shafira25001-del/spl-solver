@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPL Step Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon">∑</div>
+            <div>
+                <h1>SPL Solver</h1>
+                <p>Linear Algebra Workspace</p>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <button class="nav-button active" data-page="calculator">Calculator</button>
+            <button class="nav-button" data-page="methods">Methods</button>
+            <button class="nav-button" data-page="about">About SPL</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- CALCULATOR PAGE -->
+        <section class="page active" id="calculator">
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">WORKSPACE / CALCULATOR</span>
+                    <h2>Selesaikan persamaanmu.</h2>
+                    <p>Masukkan sistem persamaan linear dan lihat proses penyelesaiannya.</p>
+                </div>
+
+                <div class="welcome-symbol">✳</div>
+            </div>
+
+            <div class="dashboard">
+                <div class="workspace">
+
+                    <section class="panel settings-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-label">01 / CONFIGURATION</span>
+                                <h3>Pengaturan</h3>
+                            </div>
+                            <span class="heading-icon">⚙</span>
+                        </div>
+
+                        <div class="input-section">
+                            <label for="variable">Jumlah Variabel</label>
+                            <select id="variable">
+                                <option value="2">2 Variabel</option>
+                                <option value="3">3 Variabel</option>
+                            </select>
+
+                            <label for="method">Metode Penyelesaian</label>
+                            <select id="method">
+                                <option value="elimination">Eliminasi</option>
+                                <option value="substitution">Substitusi</option>
+                                <option value="gauss">Gauss</option>
+                                <option value="gaussJordan">Gauss-Jordan</option>
+                                <option value="cramer">Cramer</option>
+                                <option value="inverse">Matriks Invers</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <section class="panel equation-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-label">02 / INPUT</span>
+                                <h3>Persamaan</h3>
+                            </div>
+                        </div>
+
+                        <div class="equation-toolbar">
+                            <span>Koefisien persamaan</span>
+                            <div class="toolbar-actions">
+                                <button id="example-button" class="small-button">✦ Try Example</button>
+                                <button id="reset-button" class="small-button reset-button">Reset</button>
+                            </div>
+                        </div>
+
+                        <div id="equation-input">
+                            <!-- Input persamaan dari JavaScript -->
+                        </div>
+
+                        <button id="solve-button">
+                            <span>Selesaikan Sistem</span>
+                            <span>→</span>
+                        </button>
+                    </section>
+
+                </div>
+
+                <aside class="sidebar">
+
+                    <section class="side-card method-card">
+                        <span class="section-label">CURRENT METHOD</span>
+                        <div class="method-symbol">∑</div>
+                        <h3 id="method-name">Eliminasi</h3>
+                        <p id="method-description">
+                            Menghilangkan variabel melalui operasi baris.
+                        </p>
+                        <button id="method-link" class="text-button">
+                            Pelajari metode →
+                        </button>
+                    </section>
+
+                    <section class="side-card guide-card">
+                        <span class="section-label">QUICK GUIDE</span>
+                        <div class="guide-item">
+                            <span class="guide-number">01</span>
+                            <p>Pilih jumlah variabel.</p>
+                        </div>
+                        <div class="guide-item">
+                            <span class="guide-number">02</span>
+                            <p>Masukkan koefisien dan konstanta.</p>
+                        </div>
+                        <div class="guide-item">
+                            <span class="guide-number">03</span>
+                            <p>Pilih metode penyelesaian.</p>
+                        </div>
+                        <div class="guide-item">
+                            <span class="guide-number">04</span>
+                            <p>Lihat hasil dan langkah pengerjaan.</p>
+                        </div>
+                    </section>
+
+                    <section class="side-card tip-card">
+                        <span class="tip-icon">✦</span>
+                        <p>Tips: gunakan Try Example untuk mencoba contoh sistem persamaan secara otomatis.</p>
+                    </section>
+
+                </aside>
+            </div>
+
+            <section id="result">
+                <!-- Hasil dari JavaScript -->
+            </section>
+
+        </section>
+
+        <!-- METHODS PAGE -->
+        <section class="page" id="methods">
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">LEARNING / METHODS</span>
+                    <h2>Explore solving methods.</h2>
+                    <p>Kenali berbagai metode untuk menyelesaikan sistem persamaan linear.</p>
+                </div>
+                <div class="welcome-symbol">∑</div>
+            </div>
+
+            <div class="methods-grid">
+
+                <article class="method-item">
+                    <span class="method-index">01</span>
+                    <h3>Eliminasi</h3>
+                    <p>Menghilangkan salah satu variabel dengan menggabungkan persamaan sehingga diperoleh persamaan dengan variabel yang lebih sedikit.</p>
+                    <span class="method-tag">Operasi persamaan</span>
+                </article>
+
+                <article class="method-item">
+                    <span class="method-index">02</span>
+                    <h3>Substitusi</h3>
+                    <p>Menyatakan suatu variabel dalam bentuk variabel lain, lalu menggantikan ekspresi tersebut ke persamaan lainnya.</p>
+                    <span class="method-tag">Penggantian variabel</span>
+                </article>
+
+                <article class="method-item">
+                    <span class="method-index">03</span>
+                    <h3>Gauss</h3>
+                    <p>Menggunakan operasi baris elementer untuk mengubah matriks augmented menjadi bentuk eselon baris.</p>
+                    <span class="method-tag">Row echelon form</span>
+                </article>
+
+                <article class="method-item">
+                    <span class="method-index">04</span>
+                    <h3>Gauss-Jordan</h3>
+                    <p>Mengubah matriks augmented hingga bentuk eselon baris tereduksi agar solusi dapat dibaca secara langsung.</p>
+                    <span class="method-tag">Reduced row echelon form</span>
+                </article>
+
+                <article class="method-item">
+                    <span class="method-index">05</span>
+                    <h3>Cramer</h3>
+                    <p>Menentukan nilai variabel menggunakan perbandingan determinan matriks koefisien dan matriks pengganti.</p>
+                    <span class="method-tag">Determinant</span>
+                </article>
+
+                <article class="method-item">
+                    <span class="method-index">06</span>
+                    <h3>Matriks Invers</h3>
+                    <p>Menyelesaikan sistem persamaan dengan mengalikan matriks invers koefisien dengan matriks konstanta.</p>
+                    <span class="method-tag">Inverse matrix</span>
+                </article>
+
+            </div>
+
+            <button class="back-calculator">← Kembali ke Calculator</button>
+
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section class="page" id="about">
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">INFORMATION / LINEAR ALGEBRA</span>
+                    <h2>About SPL.</h2>
+                    <p>Memahami sistem persamaan linear melalui perhitungan dan visualisasi.</p>
+                </div>
+                <div class="welcome-symbol">✳</div>
+            </div>
+
+            <div class="about-content">
+                <section class="panel about-panel">
+                    <span class="section-label">WHAT IS SPL?</span>
+                    <h3>Sistem Persamaan Linear</h3>
+                    <p>
+                        Sistem Persamaan Linear (SPL) adalah kumpulan dua atau lebih
+                        persamaan linear yang memiliki variabel yang sama. Solusinya
+                        adalah nilai variabel yang memenuhi seluruh persamaan dalam sistem.
+                    </p>
+
+                    <div class="about-equation">
+                        <p>ax + by = c</p>
+                        <p>dx + ey = f</p>
+                    </div>
+                </section>
+
+                <section class="panel about-panel">
+                    <span class="section-label">PURPOSE</span>
+                    <h3>Tujuan SPL Step Solver</h3>
+                    <p>
+                        Website ini dirancang untuk membantu pengguna menghitung sistem
+                        persamaan linear sekaligus memahami langkah-langkah penyelesaian
+                        melalui enam metode berbeda.
+                    </p>
+                </section>
+            </div>
+
+            <button class="back-calculator">← Kembali ke Calculator</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        SPL Step Solver <span>•</span> Linear Algebra Project
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
